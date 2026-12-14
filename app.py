@@ -91,11 +91,11 @@ def index():
     if request.method == "POST":
         name = request.form.get("name", "").strip()[:20]
         if not name or not name.replace(" ", "").replace("_", "").isalnum():
-            return render_template("index.html", error="Please use a nickname with letters and numbers only.")
+            return render("index.html", error="Please use a nickname with letters and numbers only.")
         session.clear()
         session["name"] = name
         return redirect(url_for("dashboard"))
-    return render_template("index.html")
+    return render("index.html")
 
 
 @app.route("/dashboard")
@@ -109,7 +109,7 @@ def dashboard():
                   key=lambda x: -x[1])
     attempts = len(lm.history)
     acc = round(100 * sum(h["correct"] for h in lm.history) / attempts) if attempts else 0
-    return render_template("dashboard.html", lm=lm, path=path, skills=skills, misc=misc,
+    return render("dashboard.html", lm=lm, path=path, skills=skills, misc=misc,
                            attempts=attempts, acc=acc, streak=streak(lm), badges=badges(lm),
                            current=tutor.current_topic(lm), history=list(reversed(lm.history[-8:])))
 
@@ -128,7 +128,7 @@ def practice():
         ans = request.form.get("answer", "")
         result = tutor.assess(q, ans)
         if not result["valid"]:
-            return render_template("practice.html", q=q, why=session.get("why"), error=result["message"],
+            return render("practice.html", q=q, why=session.get("why"), error=result["message"],
                                    topic=onto.topic(q["topic"]), lm=lm, streak=streak(lm), last=ans)
         hints = session.get("hint_level", 0)
         before = lm.p_topic(q["topic"])
@@ -138,7 +138,7 @@ def practice():
         session.pop("qid", None)
         session["hint_level"] = 0
         topic = onto.topic(q["topic"])
-        return render_template("feedback.html", q=q, result=result, topic=topic, lm=lm,
+        return render("feedback.html", q=q, result=result, topic=topic, lm=lm,
                                before=before, after=lm.p_topic(q["topic"]),
                                worked=tutor.needs_worked_example(lm, result) or (not result["correct"] and hints >= 2),
                                streak=streak(lm), mastered_now=before < MASTERY <= lm.p_topic(q["topic"]))
@@ -150,10 +150,10 @@ def practice():
     else:
         q, reason = tutor.choose_next(lm)
         if q is None:
-            return render_template("complete.html", lm=lm)
+            return render("complete.html", lm=lm)
         why = tutor.explain_choice(lm, q, reason)
         session["qid"], session["why"], session["hint_level"] = q["id"], why, 0
-    return render_template("practice.html", q=q, why=why, topic=onto.topic(q["topic"]), lm=lm,
+    return render("practice.html", q=q, why=why, topic=onto.topic(q["topic"]), lm=lm,
                            streak=streak(lm), hint_level=session.get("hint_level", 0))
 
 
@@ -186,7 +186,7 @@ def explore():
         for c in t["concepts"]:
             if c["label"] not in seen:
                 seen.add(c["label"]); concepts.append(c)
-    return render_template("explore.html", topics=topics, misconceptions=onto.misconceptions, concepts=concepts,
+    return render("explore.html", topics=topics, misconceptions=onto.misconceptions, concepts=concepts,
                            skills=onto.skills, stats=onto.stats(), lm=lm, onto=onto)
 
 
