@@ -15,11 +15,11 @@ from pathlib import Path
 
 from flask import Flask, jsonify, redirect, render_template, request, session, url_for
 
-from algebrapath.learner_model import MASTERY, LearnerModel
-from algebrapath.llm_hints import SocraticHintGenerator
-from algebrapath.ontology_service import OntologyService
-from algebrapath.question_bank import fmt_num
-from algebrapath.tutor import Tutor
+from learner_model import MASTERY, LearnerModel
+from llm_hints import SocraticHintGenerator
+from ontology_service import OntologyService
+from question_bank import fmt_num
+from tutor import Tutor
 
 BASE = Path(__file__).parent
 DATA = Path(os.getenv("ALGEBRAPATH_DATA", BASE / "data" / "learners.json"))
