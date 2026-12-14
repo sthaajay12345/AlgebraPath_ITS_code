@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlgebraPath – {% block title %}{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header><div class="logo">Algebra<span>Path</span></div>
+{% if lm %}<nav><a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint=='dashboard' }}">My progress</a>
+<a href="{{ url_for('practice') }}" class="{{ 'active' if request.endpoint=='practice' }}">Practise</a>
+<a href="{{ url_for('explore') }}" class="{{ 'active' if request.endpoint=='explore' }}">Explore the topic map</a></nav>
+<div class="who">Signed in as <b>{{ lm.name }}</b> · <a href="{{ url_for('logout') }}">switch</a></div>{% endif %}
+</header><main>{% block body %}{% endblock %}</main></body></html>

@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Practise{% endblock %}{% block body %}
+<div class="card"><div class="top"><span class="pill brand">{{ topic.label }}</span><span class="muted">Question {{ q.id }} · difficulty {{ '●'*q.difficulty }}{{ '○'*(3-q.difficulty) }} · streak {{ streak }}</span></div>
+<div class="eq">{{ q.text.replace('Solve for x:','').strip() }}</div>
+<form method="post"><label>x = <input type="text" name="answer" value="{{ last or '' }}" autocomplete="off" autofocus placeholder="e.g. 4, -3 or 7/2"></label>
+<button class="btn">Check</button> <button type="button" class="btn ghost" id="hintBtn">Hint</button></form>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<div class="hintbox" id="hintBox"></div></div>
+<div class="why"><b>Why this question?</b> {{ why }}</div>
+<script>
+document.getElementById('hintBtn').onclick=async()=>{const r=await fetch('{{ url_for('hint') }}',{method:'POST'});const d=await r.json();
+const b=document.getElementById('hintBox');b.style.display='block';
+b.innerHTML='<b>Hint '+d.level+' of '+d.max_level+(d.source==='llm'?' (AI tutor)':'')+':</b> '+d.hint;
+if(d.level>=d.max_level){document.getElementById('hintBtn').disabled=true}};
+</script>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Welcome{% endblock %}{% block body %}
+<div class="card" style="max-width:640px;margin:3rem auto">
+<h1>Welcome to AlgebraPath</h1>
+<p>An adaptive tutor for <b>solving linear equations</b> (Key Stage 3 / early GCSE). It works out what you already know,
+picks questions at the right level, spots common mistakes and explains why it chose each question.</p>
+<form method="post"><p><label>Choose a nickname (no real names, please):<br>
+<input type="text" name="name" maxlength="20" autofocus></label></p>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<button class="btn">Start</button></form>
+<p class="muted" style="font-size:.85rem;margin-top:1.2rem">Only your nickname and answers are stored, on this computer, to track your progress.</p>
+</div>{% endblock %}

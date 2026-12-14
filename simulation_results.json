@@ -1,0 +1,27 @@
+{
+  "ADAPTIVE": {
+    "mean_topics_learned": 4.56,
+    "pct_all_topics_learned": 67.0,
+    "median_questions_to_learn_all": 33,
+    "mean_wasted_questions": 12.5,
+    "mean_model_agreement_pct": 94.2
+  },
+  "FIXED": {
+    "mean_topics_learned": 3.86,
+    "pct_all_topics_learned": 44.4,
+    "median_questions_to_learn_all": 26.0,
+    "mean_wasted_questions": 13.6,
+    "mean_model_agreement_pct": 80.4
+  },
+  "RANDOM": {
+    "mean_topics_learned": 3.5,
+    "pct_all_topics_learned": 27.0,
+    "median_questions_to_learn_all": 31,
+    "mean_wasted_questions": 11.2,
+    "mean_model_agreement_pct": 76.9
+  },
+  "performance": {
+    "ontology_load_ms": 6.7,
+    "mean_selection_ms": 0.004
+  }
+}

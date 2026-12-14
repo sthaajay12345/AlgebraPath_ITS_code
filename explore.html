@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Topic map{% endblock %}{% block body %}
+<h1>Explore the topic map</h1><p class="muted">Everything on this page is read live from the OWL ontology ({{ stats.classes }} classes, {{ stats.object_properties }} object properties,
+{{ stats.data_properties }} data properties, {{ stats.individuals }} individuals).</p>
+<div class="card"><h2>Topics and prerequisites</h2><table><tr><th>#</th><th>Topic</th><th>Direct prerequisites</th><th>All prerequisites (transitive)</th><th>Skills developed</th><th>Questions</th></tr>
+{% for t in topics %}<tr><td>{{ t.order }}</td><td><b>{{ t.label }}</b><br><small class="muted">{{ t.worked_example }}</small></td><td>{{ t.prerequisites|join(', ') or '—' }}</td><td>{{ t.all_prereqs|join(', ') or '—' }}</td>
+<td>{% for s in t.skills %}<span class="pill">{{ skills[s].label }}</span>{% endfor %}</td><td>{{ t.n_questions }}</td></tr>{% endfor %}</table></div>
+<div class="grid"><div class="card"><h2>Key ideas</h2>{% for c in concepts %}<p><b>{{ c.label }}</b> – {{ c.text }}</p>{% endfor %}</div>
+<div class="card"><h2>Common mistakes the tutor recognises</h2>{% for mid,m in misconceptions.items() %}<p><b>{{ m.label }}</b> <span class="pill">{{ m.kind }}</span><br><small>{{ m.feedback }}</small></p>{% endfor %}</div></div>
+{% endblock %}

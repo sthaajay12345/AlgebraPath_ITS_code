@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}My progress{% endblock %}{% block body %}
+<div class="top"><h1>Hi {{ lm.name }} 👋</h1><a class="btn" href="{{ url_for('practice') }}">{{ 'Continue practising' if attempts else 'Start practising' }}</a></div>
+<div class="stats card"><div class="stat"><b>{{ attempts }}</b><small>questions answered</small></div>
+<div class="stat"><b>{{ acc }}%</b><small>accuracy</small></div><div class="stat"><b>{{ streak }}</b><small>current streak</small></div>
+<div class="stat"><b>{{ lm.hints_used }}</b><small>hints used</small></div></div>
+<div class="card"><h2>Your learning path</h2><p class="muted" style="margin-top:-.5rem">Topics unlock when their prerequisites reach 85%. A topic is mastered at {{ (mastery*100)|int }}%.</p>
+<div class="path">{% for t in path %}<div class="node {{ t.status }}"><div class="tag">{{ t.status }}{% if t.id==current %} · now{% endif %}</div>
+<b>{{ t.order }}. {{ t.label }}</b><div class="bar"><i style="width:{{ (t.p*100)|int }}%"></i></div><small>{{ (t.p*100)|int }}% mastery</small>
+{% if t.prerequisites %}<div class="pre">needs: {{ t.prerequisites|join(', ') }}</div>{% endif %}</div>{% endfor %}</div></div>
+<div class="grid"><div class="card"><h2>Skills</h2>{% for s in skills %}<div class="skill"><span>{{ s.label }}</span><div class="bar"><i style="width:{{ (s.p*100)|int }}%"></i></div><small>{{ (s.p*100)|int }}%</small></div>{% endfor %}</div>
+<div class="card"><h2>Mistake patterns spotted</h2>{% if misc %}<table>{% for lab,c in misc %}<tr><td>{{ lab }}</td><td>{{ c }}×</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">None yet. When an answer matches a known mistake pattern it will appear here.</p>{% endif %}
+<h2 style="margin-top:1rem">Badges</h2>{% for b in badges %}<span class="pill brand">🏅 {{ b }}</span>{% else %}<span class="muted">Answer your first question to earn a badge.</span>{% endfor %}</div></div>
+{% if history %}<div class="card"><h2>Recent answers</h2><table><tr><th>Question</th><th>Topic</th><th>Your answer</th><th>Result</th><th>Mastery change</th></tr>
+{% for h in history %}<tr><td>{{ h.q }}</td><td>{{ h.topic }}</td><td>{{ h.answer }}</td><td>{% if h.correct %}<span class="pill ok">correct</span>{% else %}<span class="pill bad">incorrect</span>{% endif %}</td>
+<td>{{ (h.p_before*100)|int }}% → {{ (h.p_after*100)|int }}%</td></tr>{% endfor %}</table>
+<form method="post" action="{{ url_for('reset') }}" style="margin-top:.8rem"><button class="btn ghost small">Reset my progress</button></form></div>{% endif %}
+{% endblock %}

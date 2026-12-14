@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Feedback{% endblock %}{% block body %}
+<div class="card"><span class="pill brand">{{ topic.label }}</span><div class="eq">{{ q.text.replace('Solve for x:','').strip() }}</div>
+{% if result.correct %}<div class="fb-ok"><b>✓ {{ result.message }}</b> x = {{ fmt_num(q.answer) }}.{% if mastered_now %}<br>🎉 You have now <b>mastered</b> this topic.{% endif %}</div>
+{% else %}<div class="fb-bad"><b>✗ {{ result.message.split('.')[0] }}.</b> {{ result.message.split('.',1)[1] }}
+{% if result.diagnosis %}<p style="margin:.5rem 0 0"><span class="pill bad">Likely misconception: {{ result.diagnosis }}</span></p>{% endif %}
+<p style="margin:.5rem 0 0">The correct answer is <b>x = {{ fmt_num(q.answer) }}</b>.</p></div>{% endif %}
+{% if worked %}<h2 style="margin-top:1rem">Worked example</h2><p class="muted">You've hit this mistake more than once, so here is the method step by step:</p><div class="worked">{{ topic.worked_example }}</div>{% endif %}
+<p style="margin-top:1rem">Mastery of <b>{{ topic.label }}</b>: {{ (before*100)|int }}% → <b>{{ (after*100)|int }}%</b></p>
+<div class="bar" style="max-width:420px"><i style="width:{{ (after*100)|int }}%"></i></div>
+<p><a class="btn" href="{{ url_for('practice') }}">Next question</a> <a class="btn ghost" href="{{ url_for('dashboard') }}">My progress</a></p></div>
+{% endblock %}
