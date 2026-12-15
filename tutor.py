@@ -12,7 +12,7 @@ Tutoring engine: pedagogical decisions.
 import re
 from fractions import Fraction
 
-from .learner_model import MASTERY, UNLOCK, LearnerModel
+from learner_model import MASTERY, UNLOCK, LearnerModel
 from .ontology_service import OntologyService
 
 REVIEW_EVERY = 6   # every 6th question revisits a mastered topic (interleaving)
